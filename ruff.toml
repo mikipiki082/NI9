@@ -1,0 +1,19 @@
+line-length = 120
+
+[lint]
+select = ["ALL"]
+ignore = [
+    "D",       # brak docstringów w modułach, klasach i funkcjach
+    "ANN",     # brak wymuszania adnotacji typów dla wszystkich argumentów
+    "T201",    # zezwolenie na print()
+    "S101",    # zezwolenie na assert (niezbędne w pytest)
+    "S311",    # standardowy moduł random (nie kryptograficzny)
+    "PLR2004", # "magic numbers" (np. 12, 1000, 7 itp.)
+    "COM812",  # brak wymuszania przecinka na końcu wieloliniowych struktur (konflikt z formatterem)
+    "ISC001",  # konflikt z formatterem Ruffa
+    "CPY001",  # brak nagłówka z prawami autorskimi na górze każdego pliku
+]
+
+[lint.per-file-ignores]
+"tests/*" = ["INP001", "PT011", "F841", "E712"]
+

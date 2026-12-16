@@ -1,6 +1,6 @@
 import pytest
-
 from pydantic import ValidationError
+
 from src.models import Apartment, Tenant
 
 
@@ -40,30 +40,30 @@ def test_apartment_from_dict():
     assert apartment.area_m2 == data["area_m2"]
     assert len(apartment.rooms) == len(data["rooms"])
 
-    data['area_m2'] = "25m2" # Invalid field
+    data["area_m2"] = "25m2" # Invalid field
     with pytest.raises(ValidationError):
         wrong_apartment = Apartment(**data)
 
 def test_tenant_fields():
     tenant = Tenant(
-        name='Test Tenant',
-        apartment='apart-test',
-        room='test-room',
-        apartment_key='apart-test',
+        name="Test Tenant",
+        apartment="apart-test",
+        room="test-room",
+        apartment_key="apart-test",
         rent_pln=1500.0,
         deposit_pln=3000.0,
-        date_agreement_from='2024-01-01',
-        date_agreement_to='2024-12-31'
+        date_agreement_from="2024-01-01",
+        date_agreement_to="2024-12-31"
     )
 
-    assert tenant.name == 'Test Tenant'
-    assert tenant.apartment == 'apart-test'
-    assert tenant.room == 'test-room'
-    assert tenant.apartment == 'apart-test'
+    assert tenant.name == "Test Tenant"
+    assert tenant.apartment == "apart-test"
+    assert tenant.room == "test-room"
+    assert tenant.apartment == "apart-test"
     assert tenant.rent_pln == 1500.0
     assert tenant.deposit_pln == 3000.0
-    assert tenant.date_agreement_from == '2024-01-01'
-    assert tenant.date_agreement_to == '2024-12-31'
+    assert tenant.date_agreement_from == "2024-01-01"
+    assert tenant.date_agreement_to == "2024-12-31"
 
 def test_tenant_from_dict():
     data = {
@@ -82,5 +82,5 @@ def test_tenant_from_dict():
     assert tenant.rent_pln == data["rent_pln"]
 
     with pytest.raises(ValidationError):
-        data['rent_pln'] = "1500PLN" # Invalid field
+        data["rent_pln"] = "1500PLN" # Invalid field
         wrong_tenant = Tenant(**data)
